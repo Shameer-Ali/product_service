@@ -43,6 +43,11 @@ public class ProductController {
         return service.updateProductStock(updateProductData);
     }
 
+    @PostMapping("/releaseReservedStock")
+    public void fallbackUpdateProductStock(@RequestBody List<UpdateProductCountReq> updateProductData){
+        service.fallbackUpdateProductStock(updateProductData);
+    }
+
 
 //    @GetMapping("/profile")
 //    public String getProfile() {

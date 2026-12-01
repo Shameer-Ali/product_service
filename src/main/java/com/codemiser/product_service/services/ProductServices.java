@@ -47,7 +47,7 @@ public class ProductServices {
     }
 
     @Transactional
-    public void fallbackUpdateProductStock(@RequestBody List<UpdateProductCountReq> updateProductData){
+    public void fallbackUpdateProductStock(List<UpdateProductCountReq> updateProductData){
         List<Integer> ids = updateProductData.stream().map(UpdateProductCountReq::productId).toList();
         List<Product> products = repo.findAllById(ids);
         for(Product p : products){
